@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花蓮 3天2夜 雙人療癒慢旅｜互動式自由行規劃</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC & Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F3EFE8',
+                            200: '#E6DFD3',
+                            800: '#4A443B',
+                        },
+                        forest: {
+                            600: '#2D5A4C',
+                            700: '#21453A',
+                            800: '#18332B',
+                            50: '#EDF5F2',
+                            100: '#D5E8E2',
+                        },
+                        lagoon: {
+                            500: '#2E7D8B',
+                            600: '#236470',
+                            50: '#EEF7F8',
+                            100: '#D3ECEF',
+                        },
+                        bali: {
+                            gold: '#C49A6C',
+                            light: '#F9F3EC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C3330;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-serif-title {
+            font-family: 'Noto Serif TC', serif;
+        }
+        /* 隱藏捲軸但保留功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 勾選完成時的平滑過渡 */
+        .card-completed {
+            opacity: 0.72;
+            background-color: #F6F5F2 !important;
+        }
+        .card-completed .spot-title {
+            text-decoration: line-through;
+            color: #7A827E;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest-100 selection:text-forest-800 pb-20">
+
+    <!-- 提示訊息框 (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-forest-800 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i>
+            <span id="toast-msg">已複製地址至剪貼簿</span>
+        </div>
+    </div>
+
+    <!-- 頂部標題區 (Hero Header) -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-forest-800 via-forest-700 to-lagoon-600 text-white">
+        <!-- 裝飾性南洋與山巒光影 -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#ffffff" d="M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,218.7C840,213,960,171,1080,160C1200,149,1320,171,1380,181.3L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 relative z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm text-emerald-100 mb-4">
+                <i data-lucide="palmtree" class="w-4 h-4 text-amber-300"></i>
+                <span>EAST RIFT VALLEY & BALI RESORT RETREAT</span>
+            </div>
+
+            <h1 class="font-serif-title text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-4">
+                花蓮 3天2夜 雙人療癒慢旅
+            </h1>
+            <p class="text-forest-100 text-sm sm:text-base max-w-2xl leading-relaxed mb-7">
+                從市區炭火燒肉啟程，入住壽豐峇里島風情莊園，漫步花東縱谷湖光山色與森林芬多精，最後在鐵道藝文香氣中悠閒返程。
+            </p>
+
+            <!-- 關鍵資訊膠囊標籤 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-4 h-4 text-amber-300"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] text-forest-100">同行人數</div>
+                        <div class="text-sm font-semibold">2人 雙人行</div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sky-400/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="car" class="w-4 h-4 text-sky-300"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] text-forest-100">交通方式</div>
+                        <div class="text-sm font-semibold">順豐租車自駕</div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 flex items-center gap-3 col-span-2">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-400/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="home" class="w-4 h-4 text-emerald-300"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-[11px] text-forest-100">2晚度假住宿</div>
+                        <div class="text-sm font-semibold truncate">Bali Budaya 峇里布達雅</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 行程進度條 -->
+            <div class="mt-6 bg-black/20 rounded-2xl p-3.5 backdrop-blur-sm border border-white/10">
+                <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="text-emerald-100 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                        旅程打卡進度
+                    </span>
+                    <span id="progress-text" class="font-semibold text-white">0 / 15 站已完成 (0%)</span>
+                </div>
+                <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 黏性導覽列 (Sticky Tabs & Controls) -->
+    <nav class="sticky top-0 z-30 bg-sand-50/90 backdrop-blur-md border-b border-sand-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <!-- 天數篩選按鈕 -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0" id="day-tabs">
+                    <button data-day="all" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-forest-700 text-white shadow-sm">
+                        全部行程
+                    </button>
+                    <button data-day="1" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-sand-800 hover:bg-sand-100 border border-sand-200">
+                        Day 1 市區美食與南洋入夜
+                    </button>
+                    <button data-day="2" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-sand-800 hover:bg-sand-100 border border-sand-200">
+                        Day 2 縱谷湖光山色
+                    </button>
+                    <button data-day="3" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-sand-800 hover:bg-sand-100 border border-sand-200">
+                        Day 3 藝文漫步與伴手禮
+                    </button>
+                </div>
+
+                <!-- 展開/收合全部細節按鈕 -->
+                <div class="flex items-center justify-end gap-2 shrink-0">
+                    <button id="toggle-all-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-sand-200 text-forest-700 hover:bg-forest-50 transition-colors">
+                        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i>
+                        <span id="toggle-all-text">收合全部細節</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要時間軸內容區 -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+        <div id="itinerary-container" class="space-y-8">
+            <!-- 由 JavaScript 動態渲染每日行程 -->
+        </div>
+
+        <!-- 行前準備與自駕貼心提醒區塊 -->
+        <section class="mt-12 bg-white rounded-3xl border border-sand-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-bali-light to-sand-100 px-6 py-5 border-b border-sand-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-bali-gold/20 text-amber-800 flex items-center justify-center">
+                        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-sand-800">行前準備與自駕貼心錦囊</h2>
+                        <p class="text-xs text-stone-500">出發前快速核對，讓雙人自駕旅程更順暢安心</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                <!-- 卡片 1：租車取還車注意事項 -->
+                <div class="bg-sand-50 rounded-2xl p-4 border border-sand-200/80">
+                    <div class="flex items-center gap-2 text-lagoon-600 font-bold text-sm mb-2.5">
+                        <i data-lucide="car-front" class="w-4 h-4"></i>
+                        <span>租車取還車重點</span>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-lagoon-500 font-bold">•</span>
+                            <span><strong>證件必備：</strong>駕駛人與第二駕駛人務必攜帶「身分證」及「有效汽車駕照」。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-lagoon-500 font-bold">•</span>
+                            <span><strong>取車錄影：</strong>16:00 取車時繞車一圈錄影存證，並拍下儀表板初始油量刻度。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-lagoon-500 font-bold">•</span>
+                            <span><strong>滿油還車：</strong>Day 3 15:00 還車前，先於花蓮市區加油站補滿油量並保留發票。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 卡片 2：壽豐鄉防蚊與莊園提醒 -->
+                <div class="bg-sand-50 rounded-2xl p-4 border border-sand-200/80">
+                    <div class="flex items-center gap-2 text-forest-700 font-bold text-sm mb-2.5">
+                        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                        <span>壽豐自然環境與入住</span>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-forest-600 font-bold">•</span>
+                            <span><strong>小黑蚊防護：</strong>壽豐鄉（小和山谷、池南森林、民宿庭園）自然生態豐富，建議隨身攜帶含派卡瑞丁或敵避成分防蚊液。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-forest-600 font-bold">•</span>
+                            <span><strong>入住時間：</strong>Bali Budaya 最晚 <strong>20:00 前</strong>務必完成 Check-in，園區夜間靜謐建議先用完晚餐再回民宿。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 卡片 3：餐廳訂位與公休速查表 -->
+                <div class="bg-sand-50 rounded-2xl p-4 border border-sand-200/80">
+                    <div class="flex items-center gap-2 text-amber-700 font-bold text-sm mb-2.5">
+                        <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                        <span>餐廳預約與公休速查</span>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-600 font-bold">•</span>
+                            <span><strong>燒肉神保町：</strong>已訂位 Day 1 13:00。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-600 font-bold">•</span>
+                            <span><strong>林記葱油餅：</strong>一人現炸，取車前先撥 <a href="tel:0965006589" class="underline text-forest-700 font-medium">0965-006-589</a> 預訂免久候。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-600 font-bold">•</span>
+                            <span><strong>小和山谷：</strong>無訂位制，10:30 抵達搶限量手打肉排。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-rose-600 font-bold">!</span>
+                            <span><strong>公休注意：</strong>松湖驛站、花蓮文創園區皆為<strong>週一公休</strong>，請確認出發日期。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部重置與頁尾 -->
+        <footer class="mt-10 text-center text-xs text-stone-400 space-y-3">
+            <p>點擊卡片左側核取方塊可紀錄旅程進度（自動儲存於瀏覽器中）</p>
+            <button id="reset-progress-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>重置所有打卡紀錄</span>
+            </button>
+        </footer>
+    </main>
+
+    <script>
+        // 完整行程資料庫
+        const tripData = [
+            {
+                day: 1,
+                title: "Day 1｜抵達花蓮・燒肉盛宴與南洋度假夜",
+                subtitle: "市區大啖火烤兩吃 → 取車南下壽豐 → 入住峇里島風情莊園",
+                badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
+                items: [
+                    {
+                        id: "d1-1",
+                        time: "13:00",
+                        name: "燒肉神保町花蓮館",
+                        tag: "已訂位 13:00",
+                        category: "美食",
+                        address: "花蓮縣花蓮市國盛二街42號",
+                        hours: "11:30–22:00（假日 11:00 開始）",
+                        phone: "",
+                        mapQuery: "燒肉神保町花蓮館 花蓮縣花蓮市國盛二街42號",
+                        highlights: "火烤兩吃吃到飽！除了嚴選牛、豬、雞肉外，還有現做握壽司、手捲與哈根達斯冰淇淋。此時尚未取車，建議從火車站搭計程車或步行前往，吃飽後剛好散步去取車。",
+                        alert: "已預約 13:00 用餐，建議準時抵達報到。"
+                    },
+                    {
+                        id: "d1-2",
+                        time: "15:15",
+                        name: "林記明禮路葱油餅",
+                        tag: "建議先電話預訂",
+                        category: "美食",
+                        address: "花蓮縣花蓮市明禮路18-3號",
+                        hours: "13:00–18:00",
+                        phone: "0965-006-589",
+                        mapQuery: "林記明禮路葱油餅 花蓮縣花蓮市明禮路18-3號",
+                        highlights: "在地人激推的高 CP 值炸蛋蔥油餅，外皮酥脆內Q彈，愛吃辣強烈推薦加辣！推薦外帶在車上享用或取車前先買好帶去民宿。",
+                        alert: "現場較難停車且老闆一人現炸作業，強烈建議提前撥打電話預訂再取餐！"
+                    },
+                    {
+                        id: "d1-3",
+                        time: "16:00",
+                        name: "順豐租車花蓮店",
+                        tag: "預約 16:00 取車",
+                        category: "交通",
+                        address: "花蓮縣花蓮市國聯三路15號",
+                        hours: "09:00–21:00",
+                        phone: "03-835-7727",
+                        mapQuery: "順豐租車花蓮店 花蓮縣花蓮市國聯三路15號",
+                        highlights: "地理位置距離花蓮火車站極近，取車手續便利。取車完成後沿台9線向南行駛前往壽豐鄉（車程約 25–30 分鐘）。",
+                        alert: "取車時記得繞車錄影確認外觀車況，並拍下儀表板初始油量基準。"
+                    },
+                    {
+                        id: "d1-4",
+                        time: "17:00",
+                        name: "Bali Budaya 峇里布達雅",
+                        tag: "15:00後可入住",
+                        category: "住宿",
+                        address: "花蓮縣壽豐鄉豐山村豐和街82號",
+                        hours: "服務時間 08:00–21:00（入住 15:00–20:00）",
+                        phone: "0985-907-885",
+                        mapQuery: "Bali Budaya 峇里布達雅 花蓮縣壽豐鄉豐山村豐和街82號",
+                        highlights: "濃厚峇里島南洋風情莊園民宿，園區綠意盎然、環境清幽，房內貼心備有免費飲料點心與蚊香服務。建議辦理入住後在莊園內散步拍照，享受慵懶度假夜晚。",
+                        alert: "務必於 20:00 前完成 Check-in，若行程有延誤請提前致電民宿管家。"
+                    },
+                    {
+                        id: "d1-5",
+                        time: "19:00",
+                        name: "壽豐市區晚餐或民宿周邊用餐",
+                        tag: "在地晚餐推薦",
+                        category: "推薦順遊",
+                        address: "花蓮縣壽豐鄉壽豐火車站周邊商圈",
+                        hours: "約 17:00–20:30（依各店家為準）",
+                        phone: "",
+                        mapQuery: "花蓮縣壽豐鄉壽豐火車站 美食",
+                        highlights: "可品嚐壽豐在地小吃（如壽豐早點咖啡晚餐時段、小館熱炒或超商採買宵夜點心），享受鄉間純樸風味。",
+                        alert: "由於民宿周邊夜間較為清幽且店家較早打烊，建議先在壽豐市區用完晚餐再回民宿享受寧靜夜色。"
+                    }
+                ]
+            },
+            {
+                day: 2,
+                title: "Day 2｜花東縱谷・山林芬多精與夢幻水岸",
+                subtitle: "老宅手打肉排咖哩 → 運河童話星巴克 → 夢幻湖與森林步道 → 湖畔烤雞",
+                badgeColor: "bg-forest-100 text-forest-800 border-forest-200",
+                items: [
+                    {
+                        id: "d2-1",
+                        time: "09:00",
+                        name: "Bali Budaya 峇里布達雅 晨間早餐",
+                        tag: "莊園慢活早晨",
+                        category: "住宿",
+                        address: "花蓮縣壽豐鄉豐山村豐和街82號",
+                        hours: "依管家安排早餐時段",
+                        phone: "0985-907-885",
+                        mapQuery: "Bali Budaya 峇里布達雅",
+                        highlights: "在清脆鳥鳴與南洋熱帶庭園氛圍中，享用管家精心準備的晨間早餐，不趕時間地開啟悠閒第二天。",
+                        alert: ""
+                    },
+                    {
+                        id: "d2-2",
+                        time: "10:30",
+                        name: "小和山谷 Peaceful Valley",
+                        tag: "無訂位制・建議早到",
+                        category: "美食",
+                        address: "花蓮縣壽豐鄉壽文路43號",
+                        hours: "10:00–17:00",
+                        phone: "03-865-5172",
+                        mapQuery: "小和山谷 花蓮縣壽豐鄉壽文路43號",
+                        highlights: "日式老宅改造的超人氣復古餐廳！招牌「山谷手打肉排南瓜咖哩」、「剝皮辣椒奶油鹹豬肉飯」及舒芙蕾鬆餅極受歡迎，低消為每人一杯飲品。",
+                        alert: "不接受訂位，且招牌手打肉排常在 12:00 前售完，建議 10:30 左右抵達避開人潮；戶外候位時記得噴店門口的防蚊液！"
+                    },
+                    {
+                        id: "d2-3",
+                        time: "13:00",
+                        name: "理想PAARK水岸生活",
+                        tag: "童話星巴克・遊船",
+                        category: "景點",
+                        address: "花蓮縣壽豐鄉共和村豐坪路三段267號",
+                        hours: "平日 09:00–17:30 / 假日 08:00–17:30",
+                        phone: "",
+                        mapQuery: "理想PAARK水岸生活 花蓮縣壽豐鄉豐坪路三段267號",
+                        highlights: "緊鄰理想大地，擁有美式 Route 66 風格建築、湖畔童話風星巴克與浪漫運河景觀，可付費搭船遊河或逛逛在地文創小店拍照打卡。",
+                        alert: "園區後方 7-11 停車場空間較寬敞好停，建議可將車輛停放該處再步行入園。"
+                    },
+                    {
+                        id: "d2-4",
+                        time: "14:45",
+                        name: "雲山水夢幻湖 & 鯉魚潭",
+                        tag: "湖光山色順遊",
+                        category: "推薦順遊",
+                        address: "花蓮縣壽豐鄉豐坪路二段2巷201弄18號（雲山水）",
+                        hours: "雲山水開放至 17:00 / 鯉魚潭全天開放",
+                        phone: "",
+                        mapQuery: "雲山水夢幻湖 花蓮縣壽豐鄉豐坪路二段2巷201弄18號",
+                        highlights: "距離理想水岸車程僅約 5 分鐘！先欣賞雲山水蒂芬妮藍夢幻湖倒影與落羽松美景，接著沿台9丙線前往鯉魚潭飽覽花東縱谷湖光山色。",
+                        alert: "前往池南森林遊樂區前可彈性控制停留時間，確保 16:00 前抵達森林園區。"
+                    },
+                    {
+                        id: "d2-5",
+                        time: "16:00",
+                        name: "池南國家森林遊樂區",
+                        tag: "17:00 閉園留意",
+                        category: "景點",
+                        address: "花蓮縣壽豐鄉池南村林園路65號",
+                        hours: "08:00–17:00",
+                        phone: "03-864-1594",
+                        mapQuery: "池南國家森林遊樂區 花蓮縣壽豐鄉池南村林園路65號",
+                        highlights: "位於鯉魚潭南側山腰，完整保留早期林業伐木文化、百年蒸汽運材火車頭與林間步道。慢走一圈約 30–40 分鐘，芬多精滿滿非常適合午後散步。",
+                        alert: "園區 17:00 準時閉園，建議 15:30–16:00 前入園散步，並留意山區防蚊。"
+                    },
+                    {
+                        id: "d2-6",
+                        time: "18:00",
+                        name: "松湖驛站",
+                        tag: "湖景創意料理",
+                        category: "美食",
+                        address: "花蓮縣吉安鄉干城村吉豐路五段15號",
+                        hours: "11:00–15:00、17:00–21:00（週一公休）",
+                        phone: "03-851-3388",
+                        mapQuery: "松湖驛站 花蓮縣吉安鄉干城村吉豐路五段15號",
+                        highlights: "台9線旁的絕美景觀餐廳，擁有四千多坪後花園與落羽松湖景，提供花蓮特色創意料理、招牌風味烤雞與無農藥自種蔬菜，雙人可單點特色合菜。",
+                        alert: "⚠️ 每週一公休！請務必確認出發日期是否避開週一，晚餐時段建議可先電話確認座位。"
+                    }
+                ]
+            },
+            {
+                day: 3,
+                title: "Day 3｜花蓮市區・鐵道藝文與在地美食巡禮",
+                subtitle: "莊園退房北返 → 舊鐵道與酒廠文創散步 → 市區經典小吃 → 滿油還車",
+                badgeColor: "bg-lagoon-100 text-lagoon-800 border-lagoon-200",
+                items: [
+                    {
+                        id: "d3-1",
+                        time: "09:30",
+                        name: "Bali Budaya 峇里布達雅 退房",
+                        tag: "北返花蓮市區",
+                        category: "住宿",
+                        address: "花蓮縣壽豐鄉豐山村豐和街82號",
+                        hours: "退房時間 11:00 前",
+                        phone: "0985-907-885",
+                        mapQuery: "Bali Budaya 峇里布達雅",
+                        highlights: "享用完最後一頓南洋莊園早餐後整理行李辦理退房，告別寧靜的壽豐鄉，駕車北返前往花蓮市區（車程約 25 分鐘）。",
+                        alert: "退房前記得檢查充電器、隨身小物及冰箱是否有遺漏物品。"
+                    },
+                    {
+                        id: "d3-2",
+                        time: "10:30",
+                        name: "花蓮鐵道電影院 & 花蓮文創園區",
+                        tag: "歷史建築與文創",
+                        category: "景點",
+                        address: "花蓮縣花蓮市中山路71號（鐵道電影院）／中華路144號（文創園區）",
+                        hours: "文創園區 10:00–18:00（週一休館）",
+                        phone: "",
+                        mapQuery: "花蓮鐵道電影院 花蓮縣花蓮市中山路71號",
+                        highlights: "兩處景點步行可達！感受舊東線鐵道文化館的懷舊建築美學，以及百年老酒廠改建的文創園區氛圍，空間寬敞好拍，可逛逛在地工藝小店與展演空間。",
+                        alert: "花蓮文化創意產業園區室內展館週一休館，戶外園區仍可自由散步拍照。"
+                    },
+                    {
+                        id: "d3-3",
+                        time: "12:30",
+                        name: "花蓮市區經典小吃巡禮 & 伴手禮採買",
+                        tag: "美食與名產巡禮",
+                        category: "推薦順遊",
+                        address: "花蓮縣花蓮市中山路 / 中華路金三角商圈",
+                        hours: "11:00–15:00",
+                        phone: "",
+                        mapQuery: "花蓮文創園區 附近美食",
+                        highlights: "在市區金三角商圈自由品嚐在地人氣小吃（如公正包子、廟口紅茶、鵝肉先生、液香扁食等），飯後順道採買花蓮薯、手工麻糬、剝皮辣椒等伴手禮。",
+                        alert: "市區午餐時段車流較多，建議停妥車後以步行方式輕鬆逛街採買。"
+                    },
+                    {
+                        id: "d3-4",
+                        time: "15:00",
+                        name: "順豐租車花蓮店 還車",
+                        tag: "預約 15:00 還車",
+                        category: "交通",
+                        address: "花蓮縣花蓮市國聯三路15號",
+                        hours: "09:00–21:00",
+                        phone: "03-835-7727",
+                        mapQuery: "順豐租車花蓮店 花蓮縣花蓮市國聯三路15號",
+                        highlights: "完成 3天2夜 精彩的花蓮雙人自駕之旅！還車後步行即可抵達花蓮火車站，帶著滿滿回憶與伴手禮搭車返家。",
+                        alert: "還車前記得至附近加油站將油量加回取車時基準，並再次確認後車廂與車內無遺留物品。"
+                    }
+                ]
+            }
+        ];
+
+        // 類別顏色與圖示對應
+        const categoryStyles = {
+            "美食": { bg: "bg-orange-50 text-orange-700 border-orange-200", icon: "utensils" },
+            "景點": { bg: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: "camera" },
+            "交通": { bg: "bg-sky-50 text-sky-700 border-sky-200", icon: "car" },
+            "住宿": { bg: "bg-amber-50 text-amber-800 border-amber-200", icon: "bed-double" },
+            "推薦順遊": { bg: "bg-teal-50 text-teal-700 border-teal-200", icon: "compass" }
+        };
+
+        // 狀態管理 (從 localStorage 讀取已完成清單)
+        const STORAGE_KEY = 'hualien_trip_completed_v1';
+        let completedItems = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        let currentDayFilter = 'all';
+        let allExpanded = true;
+
+        // 顯示 Toast 提示訊息
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        // 一鍵複製地址功能 (相容 iframe 環境)
+        function copyAddress(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`已複製地址：${text}`);
+            } catch (err) {
+                showToast('複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 切換完成狀態
+        function toggleComplete(id) {
+            if (completedItems[id]) {
+                delete completedItems[id];
+            } else {
+                completedItems[id] = true;
+                showToast('太棒了！已標記為完成打卡');
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(completedItems));
+            updateProgress();
+            renderItinerary();
+        }
+
+        // 更新頂部進度條
+        function updateProgress() {
+            const totalItems = tripData.reduce((sum, day) => sum + day.items.length, 0);
+            const completedCount = Object.keys(completedItems).length;
+            const percentage = totalItems === 0 ? 0 : Math.round((completedCount / totalItems) * 100);
+
+            document.getElementById('progress-text').textContent = `${completedCount} / ${totalItems} 站已完成 (${percentage}%)`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        // 切換單張卡片展開/收合
+        function toggleCardDetails(id) {
+            const detailsEl = document.getElementById(`details-${id}`);
+            const chevronEl = document.getElementById(`chevron-${id}`);
+            if (!detailsEl) return;
+
+            const isHidden = detailsEl.classList.contains('hidden');
+            if (isHidden) {
+                detailsEl.classList.remove('hidden');
+                chevronEl.classList.add('rotate-180');
+            } else {
+                detailsEl.classList.add('hidden');
+                chevronEl.classList.remove('rotate-180');
+            }
+        }
+
+        // 渲染時間軸行程
+        function renderItinerary() {
+            const container = document.getElementById('itinerary-container');
+            container.innerHTML = '';
+
+            const filteredDays = currentDayFilter === 'all'
+                ? tripData
+                : tripData.filter(d => String(d.day) === String(currentDayFilter));
+
+            filteredDays.forEach(dayObj => {
+                const daySection = document.createElement('section');
+                daySection.className = 'space-y-4';
+
+                // 天數標題橫幅
+                daySection.innerHTML = `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border ${dayObj.badgeColor} mb-1.5">
+                                DAY 0${dayObj.day}
+                            </div>
+                            <h2 class="font-serif-title text-lg sm:text-xl font-bold text-forest-800">${dayObj.title}</h2>
+                            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">${dayObj.subtitle}</p>
+                        </div>
+                        <div class="text-xs text-stone-400 font-medium shrink-0">
+                            共 ${dayObj.items.length} 個行程點
+                        </div>
+                    </div>
+                `;
+
+                // 時間軸列表容器
+                const timelineList = document.createElement('div');
+                timelineList.className = 'relative pl-4 sm:pl-6 space-y-4 before:content-[""] before:absolute before:left-[7px] sm:before:left-[11px] before:top-4 before:bottom-4 before:w-0.5 before:bg-sand-200';
+
+                dayObj.items.forEach(item => {
+                    const isDone = !!completedItems[item.id];
+                    const catStyle = categoryStyles[item.category] || categoryStyles["景點"];
+                    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+
+                    const card = document.createElement('div');
+                    card.className = `relative bg-white rounded-2xl border border-sand-200 shadow-sm transition-all duration-200 hover:shadow-md ${isDone ? 'card-completed' : ''}`;
+
+                    card.innerHTML = `
+                        <!-- 時間軸圓點 -->
+                        <div class="absolute -left-[15px] sm:-left-[19px] top-6 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm ${isDone ? 'bg-emerald-500' : 'bg-forest-600'}"></div>
+
+                        <div class="p-4 sm:p-5">
+                            <!-- 卡片頂部列：核取方塊 + 時間 + 類別 + 標題 -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-start gap-3 min-w-0">
+                                    <!-- 完成勾選框 -->
+                                    <button onclick="toggleComplete('${item.id}')" title="標記為已完成" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${isDone ? 'bg-forest-600 border-forest-600 text-white' : 'border-sand-200 bg-sand-50 hover:border-forest-500'}">
+                                        ${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                                    </button>
+
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-forest-700 text-white text-xs font-bold tracking-wide">
+                                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                                ${item.time}
+                                            </span>
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg border text-xs font-medium ${catStyle.bg}">
+                                                <i data-lucide="${catStyle.icon}" class="w-3 h-3"></i>
+                                                ${item.category}
+                                            </span>
+                                            ${item.tag ? `<span class="inline-block px-2 py-0.5 rounded-md bg-sand-100 text-sand-800 text-[11px] font-medium">${item.tag}</span>` : ''}
+                                        </div>
+
+                                        <h3 class="spot-title text-base sm:text-lg font-bold text-stone-800 leading-snug">
+                                            ${item.name}
+                                        </h3>
+                                    </div>
+                                </div>
+
+                                <!-- 展開/收合按鈕 -->
+                                <button onclick="toggleCardDetails('${item.id}')" class="p-2 rounded-xl text-stone-400 hover:text-forest-700 hover:bg-sand-100 transition-colors shrink-0" aria-label="展開或收合細節">
+                                    <i id="chevron-${item.id}" data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-200 ${allExpanded ? 'rotate-180' : ''}"></i>
+                                </button>
+                            </div>
+
+                            <!-- 卡片詳細內容區塊 -->
+                            <div id="details-${item.id}" class="${allExpanded ? '' : 'hidden'} mt-4 pt-3.5 border-t border-sand-100 space-y-3.5">
+                                <!-- 地址、營業時間、電話資訊網格 -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-600 bg-sand-50/80 p-3 rounded-xl border border-sand-200/60">
+                                    <div class="flex items-start justify-between gap-2 sm:col-span-2">
+                                        <div class="flex items-start gap-2 min-w-0">
+                                            <i data-lucide="map-pin" class="w-4 h-4 text-forest-600 shrink-0 mt-0.5"></i>
+                                            <span class="break-words">${item.address}</span>
+                                        </div>
+                                        <button onclick="copyAddress('${item.address.replace(/'/g, "\\'")}')" class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-sand-200 text-xs font-medium text-stone-600 hover:text-forest-700 hover:border-forest-300 transition-colors">
+                                            <i data-lucide="copy" class="w-3 h-3"></i>
+                                            <span>複製</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="calendar-clock" class="w-4 h-4 text-lagoon-600 shrink-0 mt-0.5"></i>
+                                        <span>${item.hours}</span>
+                                    </div>
+
+                                    ${item.phone ? `
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="phone" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                                        <a href="tel:${item.phone}" class="text-forest-700 font-medium underline hover:text-forest-800">${item.phone}</a>
+                                    </div>
+                                    ` : ''}
+                                </div>
+
+                                <!-- 亮點介紹 -->
+                                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                                    ${item.highlights}
+                                </p>
+
+                                <!-- 貼心提醒警示框 -->
+                                ${item.alert ? `
+                                <div class="flex items-start gap-2.5 bg-amber-50/90 border border-amber-200/80 text-amber-900 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm">
+                                    <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                    <span class="leading-relaxed">${item.alert}</span>
+                                </div>
+                                ` : ''}
+
+                                <!-- 底部操作按鈕列 -->
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs sm:text-sm font-medium shadow-sm transition-all">
+                                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                                        <span>開啟 Google 地圖導航</span>
+                                    </a>
+
+                                    ${item.phone ? `
+                                    <a href="tel:${item.phone}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-sand-100 text-stone-700 border border-sand-200 text-xs sm:text-sm font-medium transition-colors">
+                                        <i data-lucide="phone-call" class="w-3.5 h-3.5 text-forest-600"></i>
+                                        <span>撥打電話</span>
+                                    </a>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    timelineList.appendChild(card);
+                });
+
+                daySection.appendChild(timelineList);
+                container.appendChild(daySection);
+            });
+
+            // 重新初始化 Lucide 圖示
+            lucide.createIcons();
+        }
+
+        // 初始化事件監聽器
+        document.addEventListener('DOMContentLoaded', () => {
+            // 天數篩選切換
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => {
+                        b.classList.remove('bg-forest-700', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-sand-800', 'border', 'border-sand-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-sand-800', 'border', 'border-sand-200');
+                    btn.classList.add('bg-forest-700', 'text-white', 'shadow-sm');
+
+                    currentDayFilter = btn.getAttribute('data-day');
+                    renderItinerary();
+                });
+            });
+
+            // 展開/收合全部細節按鈕
+            const toggleAllBtn = document.getElementById('toggle-all-btn');
+            const toggleAllText = document.getElementById('toggle-all-text');
+            toggleAllBtn.addEventListener('click', () => {
+                allExpanded = !allExpanded;
+                toggleAllText.textContent = allExpanded ? '收合全部細節' : '展開全部細節';
+                renderItinerary();
+            });
+
+            // 重置打卡紀錄按鈕（使用二次點擊確認取代 confirm()）
+            const resetBtn = document.getElementById('reset-progress-btn');
+            let resetConfirmStep = false;
+            resetBtn.addEventListener('click', () => {
+                if (!resetConfirmStep) {
+                    resetConfirmStep = true;
+                    resetBtn.innerHTML = '<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i><span>再次點擊確認清除紀錄</span>';
+                    resetBtn.classList.add('text-rose-600', 'bg-rose-50', 'font-medium');
+                    lucide.createIcons();
+                    setTimeout(() => {
+                        resetConfirmStep = false;
+                        resetBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>重置所有打卡紀錄</span>';
+                        resetBtn.classList.remove('text-rose-600', 'bg-rose-50', 'font-medium');
+                        lucide.createIcons();
+                    }, 3500);
+                } else {
+                    completedItems = {};
+                    localStorage.removeItem(STORAGE_KEY);
+                    updateProgress();
+                    renderItinerary();
+                    showToast('已重置所有旅程打卡紀錄');
+                    resetConfirmStep = false;
+                    resetBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>重置所有打卡紀錄</span>';
+                    resetBtn.classList.remove('text-rose-600', 'bg-rose-50', 'font-medium');
+                    lucide.createIcons();
+                }
+            });
+
+            // 初次渲染
+            updateProgress();
+            renderItinerary();
+        });
+    </script>
+</body>
+</html>
